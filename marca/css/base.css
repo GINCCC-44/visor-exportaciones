@@ -1,0 +1,75 @@
+/* ============================================================
+   CCC · Nexus — BASE (reset + tipografía base)
+   Requiere tokens.css. Texto azul sereno sobre blanco maceta.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Titulares → Savior Sans (display). Sin itálica, sin mayúsculas forzadas,
+   sin tracking negativo agresivo. La palabra clave se resalta con Bold. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--azul-sereno);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  margin: 0 0 var(--sp-3);
+  letter-spacing: 0;           /* el manual prohíbe modificar el tracking */
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+.display { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-display); line-height: var(--lh-tight); color: var(--azul-sereno); }
+/* Palabra destacada dentro de un titular (Bold sobre Light) */
+.display--light { font-weight: 300; }
+.hl { font-weight: 700; color: var(--accent); }
+
+p { margin: 0 0 var(--sp-4); }
+.lead { font-size: var(--fs-lead); color: var(--text-muted); line-height: var(--lh-body); }
+small, .small { font-size: var(--fs-small); }
+.muted { color: var(--text-muted); }
+.caption { font-size: var(--fs-caption); color: var(--text-faint); }
+
+a { color: var(--azul-pacifico); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }   /* itálica SOLO en cuerpo (Libertad), nunca en display */
+
+hr { border: none; border-top: 1px solid var(--border); margin: var(--sp-6) 0; }
+
+code, kbd {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  background: var(--violet-50);
+  color: var(--azul-sereno);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Volanta / eyebrow — Libertad Bold Versalitas (small caps) */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: .04em;
+  color: var(--accent);
+  font-size: var(--fs-small);
+}
+
+/* Números tabulares para tablas y data (OpenType de Libertad) */
+table, .tabular { font-variant-numeric: tabular-nums; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 var(--sp-5); }

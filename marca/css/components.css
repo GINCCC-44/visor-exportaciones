@@ -1,0 +1,91 @@
+/* ============================================================
+   CCC · Nexus — COMPONENTES (botones, cards, inputs, badges, arco)
+   Requiere tokens.css + base.css. Rasgo de marca: esquinas redondeadas.
+   ============================================================ */
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-body); font-weight: 700; font-size: var(--fs-body);
+  line-height: 1; cursor: pointer; border: none;
+  padding: 12px 22px; border-radius: var(--radius-pill);
+  transition: filter .15s ease, transform .05s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }      /* violeta (tecnología) */
+.btn--primary:hover { filter: brightness(1.07); }
+.btn--blue { background: var(--azul-pacifico); color: #fff; }
+.btn--blue:hover { filter: brightness(1.08); }
+.btn--dark { background: var(--azul-sereno); color: #fff; }
+.btn--ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.btn--ghost:hover { background: var(--violet-50); }
+.btn--soft { background: var(--violet-50); color: var(--violet-800); }
+.btn--lg { padding: 15px 28px; font-size: var(--fs-lead); }
+.btn--sm { padding: 8px 14px; font-size: var(--fs-small); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--sp-5);
+  box-shadow: var(--shadow-sm);
+}
+.card--flat { box-shadow: none; }
+.card--accent { border-color: var(--violet-200); }
+.card--dark { background: var(--azul-sereno); color: #fff; border: none; }
+.card--dark h1, .card--dark h2, .card--dark h3 { color: #fff; }
+.card__title { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--azul-sereno); margin-bottom: var(--sp-2); }
+
+/* ---------- Inputs ---------- */
+.field { display: block; margin-bottom: var(--sp-4); }
+.label { display: block; font-weight: 700; font-size: var(--fs-small); margin-bottom: 6px; color: var(--azul-sereno); }
+.input, .textarea, .select {
+  width: 100%; font-family: var(--font-body); font-size: var(--fs-body); color: var(--text);
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 11px 14px;
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-faint); }
+.input:focus, .textarea:focus, .select:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--violet-100);
+}
+.textarea { min-height: 96px; resize: vertical; }
+
+/* ---------- Badges / píldoras ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-weight: 700; font-size: var(--fs-caption);
+  padding: 5px 12px; border-radius: var(--radius-pill);
+}
+.badge--accent  { background: var(--violet-100); color: var(--violet-800); }
+.badge--blue    { background: var(--blue-100);   color: var(--blue-900); }
+.badge--success { background: var(--teal-100);   color: var(--teal-800); }
+.badge--warning { background: var(--orange-100); color: var(--orange-800); }
+.badge--danger  { background: var(--magenta-100);color: var(--magenta-800); }
+
+/* ---------- Alertas ---------- */
+.alert { border-radius: var(--radius); padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--violet-50); font-size: var(--fs-small); }
+.alert--info    { border-color: var(--azul-pacifico); background: var(--blue-50); }
+.alert--success { border-color: var(--teal-500); background: var(--teal-50); }
+.alert--warning { border-color: var(--chontaduro); background: var(--orange-50); }
+.alert--danger  { border-color: var(--magenta-arrebol); background: var(--magenta-50); }
+
+/* ---------- Chip de dato / stat ---------- */
+.stat { font-family: var(--font-display); font-weight: 700; font-size: 40px; color: var(--accent); line-height: 1; }
+.stat__label { font-size: var(--fs-small); color: var(--text-muted); }
+
+/* ---------- Arco (morfología «Nexo Vital», derivada del isotipo) ----------
+   Segmento anular con esquinas redondeadas — úsalo como contenedor de imagen,
+   foco o elemento gráfico. Recórtalo con radius grande; combina de 1 a 3
+   arcos que se toquen en una esquina. */
+.arco {
+  background: var(--azul-pacifico);
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) 60px;
+}
+.arco--img { overflow: hidden; }
+.arco--img img { width: 100%; height: 100%; object-fit: cover; }
+.arco--sereno { background: var(--azul-sereno); }
+.arco--claro  { background: var(--azul-farallones); }
+
+/* ---------- Foco de marca (gradiente azul, solo vertical) ---------- */
+.hero-grad { background: var(--grad-azul); color: #fff; border-radius: var(--radius-lg); }

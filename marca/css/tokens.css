@@ -1,0 +1,93 @@
+/* ============================================================
+   Cámara de Comercio de Cali · Nexus Design System — TOKENS
+   Programa Cero Límites (tema TECNOLOGÍA → acento Violeta Guayacán)
+   Fuente: Manual Nexus v6.2. Perfil de color: sRGB.
+   ============================================================ */
+
+:root {
+  /* ---------- Paleta principal (≈95% de la composición) ---------- */
+  --azul-sereno:    #12176B;   /* principal / texto */
+  --azul-pacifico:  #253D90;   /* principal / acción azul */
+  --azul-farallones:#6FBCFF;   /* principal / claro */
+  --blanco-maceta:  #FAFAFA;   /* fondo de página (no blanco puro) */
+
+  /* ---------- Paleta complementaria (acentos ≈5%) ---------- */
+  --violeta-guayacan: #5F27B5; /* TECNOLOGÍA (acento de Cero Límites) */
+  --verde-feijo:      #65D7B7;
+  --chontaduro:       #F2661F;
+  --verde-viche:      #99DD3A;
+  --magenta-arrebol:  #EF0074;
+
+  /* ---------- Escalas UI 50→900 (manual pág 39) ---------- */
+  /* Azul */
+  --blue-50:#EEF7FF; --blue-100:#DAEDFF; --blue-200:#BDE0FF; --blue-300:#90CEFF;
+  --blue-400:#70BDFF; --blue-500:#3593FC; --blue-600:#1F74F1; --blue-700:#175DDE;
+  --blue-800:#194BB4; --blue-900:#1A438E;
+  /* Violeta (acento tecnología) */
+  --violet-50:#F5F3FF; --violet-100:#EEEAFD; --violet-200:#DED7FD; --violet-300:#C5B7FB;
+  --violet-400:#A98EF7; --violet-500:#8D60F2; --violet-600:#7E3FE8; --violet-700:#6E2DD4;
+  --violet-800:#5E26B5; --violet-900:#4D2092;
+  /* Magenta (arrebol) */
+  --magenta-50:#FFF0F9; --magenta-100:#FFE3F4; --magenta-200:#FFC6E8; --magenta-300:#FF98D4;
+  --magenta-400:#FF58B5; --magenta-500:#FF2799; --magenta-600:#F00073; --magenta-700:#DF0064;
+  --magenta-800:#B80051; --magenta-900:#980344;
+  /* Naranja (chontaduro) */
+  --orange-50:#FEF6EE; --orange-100:#FEEAD6; --orange-200:#FBD1AD; --orange-300:#F58542;
+  --orange-400:#F58542; --orange-500:#F2661F; --orange-600:#E34B13; --orange-700:#BC3712;
+  --orange-800:#962D16; --orange-900:#792715;
+  /* Verde viche (lima) */
+  --lime-50:#F6FDE8; --lime-100:#EAFACD; --lime-200:#D5F5A1; --lime-300:#B7EB6B;
+  --lime-400:#99DD3A; --lime-500:#7CC31F; --lime-600:#5F9C14; --lime-700:#487714;
+  --lime-800:#3C5E16; --lime-900:#345017;
+  /* Verde feijó (teal) */
+  --teal-50:#F2FBF8; --teal-100:#D2F5E9; --teal-200:#A4EBD4; --teal-300:#65D7B7;
+  --teal-400:#41C0A0; --teal-500:#27A588; --teal-600:#1D846E; --teal-700:#1B6A5A;
+  --teal-800:#1A554A; --teal-900:#1A473E;
+
+  /* ---------- Roles semánticos (momento cromático: TECNOLOGÍA) ---------- */
+  --bg:            var(--blanco-maceta);
+  --surface:       #FFFFFF;
+  --text:          var(--azul-sereno);
+  --text-muted:    #5B5E7A;
+  --text-faint:    #9A9CB4;
+  --border:        #E3E4EF;
+  --border-strong: #C7CADF;
+  --accent:        var(--violeta-guayacan);   /* acento del programa (tecnología) */
+  --accent-2:      var(--azul-pacifico);      /* apoyo azul */
+  --on-accent:     #FFFFFF;
+  /* Estados de facto (el manual NO los nombra; mapeo pragmático para UI) */
+  --success: var(--teal-600);
+  --warning: var(--chontaduro);
+  --danger:  var(--magenta-arrebol);
+  --info:    var(--azul-pacifico);
+
+  /* ---------- Tipografía ----------
+     Oficiales (de pago, pendiente vendorizar .woff2 con el Brand Manager):
+       Display → Savior Sans Expanded (títulos; NUNCA itálica, NUNCA mayúsculas
+                 en titulares, sin tracking, 'a' redonda). Light + Bold.
+       Cuerpo  → Libertad (Regular/Bold/Italic/Versalitas).
+     Sustitutas web mientras tanto: Poppins (display) / Inter (cuerpo). */
+  --font-display: "Savior Sans", "Savior Sans Expanded", "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Libertad", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Escala tipográfica (px; el manual no fija px, esta escala es para web) */
+  --fs-display: 44px; --fs-h1: 34px; --fs-h2: 26px; --fs-h3: 20px;
+  --fs-lead: 18px; --fs-body: 16px; --fs-small: 14px; --fs-caption: 12px;
+  --lh-tight: 1.1; --lh-snug: 1.3; --lh-body: 1.55;
+
+  /* ---------- Forma (rasgo de marca: esquinas redondeadas / continuidad) ---------- */
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 999px;
+
+  /* ---------- Espaciado (base 8, retícula de 8 columnas) ---------- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-8:48px; --sp-10:64px;
+
+  /* ---------- Sombra (sutil, tinte azul) ---------- */
+  --shadow-sm: 0 1px 2px rgba(18,23,107,.06);
+  --shadow:    0 6px 20px rgba(18,23,107,.10);
+  --shadow-lg: 0 16px 40px rgba(18,23,107,.14);
+
+  /* ---------- Gradiente de marca (SOLO azules, vertical 90°, oscuro abajo) ----------
+     El gradiente multicolor está RESERVADO al isotipo; no usar en piezas. */
+  --grad-azul: linear-gradient(0deg, var(--azul-sereno) 0%, var(--azul-pacifico) 60%, var(--blue-400) 100%);
+}

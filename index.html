@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visor de Exportaciones · Cámara de Comercio de Cali</title>
+<link rel="stylesheet" href="marca/css/tokens.css">
+<link rel="stylesheet" href="marca/css/base.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-body);background:var(--blanco-maceta);color:var(--azul-sereno)}
+  h1,h2,h3{font-family:var(--font-display);color:var(--azul-sereno);margin:0}
+  header{background:var(--surface);border-bottom:4px solid var(--accent);padding:14px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  header img{height:42px}
+  header .tit{display:flex;flex-direction:column;flex:1}
+  header .tit b{font-family:var(--font-display);font-size:20px}
+  header .tit span{color:var(--text-muted);font-size:14px}
+  header a{color:var(--azul-pacifico);text-decoration:none;font-size:15px}
+  nav.tabs{background:var(--azul-sereno);display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px}
+  nav.tabs button{background:transparent;color:var(--on-accent);border:0;padding:9px 14px;border-radius:var(--radius);font-family:var(--font-body);font-size:15px;cursor:pointer}
+  nav.tabs button.on{background:var(--accent)}
+  .barra{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:16px 24px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .barra label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted)}
+  select{font-family:var(--font-body);font-size:14px;padding:7px 8px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--azul-sereno);background:var(--surface);max-width:220px}
+  .seg{display:flex;border:1px solid var(--azul-pacifico);border-radius:var(--radius);overflow:hidden}
+  .seg button{border:0;background:var(--surface);color:var(--azul-pacifico);padding:8px 14px;font-family:var(--font-body);cursor:pointer}
+  .seg button.on{background:var(--azul-pacifico);color:var(--on-accent)}
+  .limpiar{background:transparent;border:0;color:var(--azul-pacifico);cursor:pointer;text-decoration:underline;font-family:var(--font-body)}
+  main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+  .periodo{color:var(--text-muted);margin:0 0 16px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow-sm);min-width:0}
+  .card h3{font-size:16px;margin-bottom:12px}
+  .kpis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:18px}
+  .kpi small{color:var(--text-muted);display:block}
+  .kpi b{font-family:var(--font-display);font-size:30px;display:block;margin:4px 0}
+  .sube{color:var(--success)} .baja{color:var(--magenta-arrebol)}
+  .cols{display:flex;align-items:flex-end;gap:10px;height:220px;padding-top:24px}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;min-width:0}
+  .col .v{font-size:11px;color:var(--azul-sereno);margin-bottom:4px;white-space:nowrap}
+  .col .b{width:70%;background:var(--azul-pacifico);border-radius:6px 6px 0 0;min-height:2px}
+  .col.sel .b{background:var(--accent)}
+  .col .a{margin-top:6px;font-weight:600} .col .p{font-size:11px}
+  .hb{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:6px 10px;align-items:center;font-size:13px}
+  .hb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hb .t{background:var(--border);border-radius:4px;height:14px;overflow:hidden}
+  .hb .t i{display:block;height:100%;background:var(--azul-pacifico)}
+  .hb .x{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pila{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 14px}
+  .ley{display:grid;gap:6px;font-size:13px}
+  .ley div{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center}
+  .ley i{width:14px;height:14px;border-radius:3px;display:block}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:var(--azul-sereno);color:var(--on-accent);text-align:left;padding:7px 8px;position:sticky;top:0;font-weight:600}
+  td{padding:6px 8px;border-bottom:1px solid var(--border)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tabla{max-height:440px;overflow:auto}
+  .cargando{display:flex;gap:12px;align-items:center;color:var(--azul-pacifico);padding:40px}
+  .rueda{width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .nota{color:var(--text-muted);font-size:13px}
+  .aviso{border-left:4px solid var(--chontaduro);background:var(--surface);padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:14px}
+  .flujo{display:flex;border:1px solid var(--azul-pacifico);border-radius:var(--radius);overflow:hidden}
+  .flujo a{padding:8px 14px;text-decoration:none;color:var(--azul-pacifico);background:var(--surface)}
+  .flujo a.on{background:var(--azul-pacifico);color:var(--on-accent)}
+  /* asistente */
+  .asist{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  .asist textarea{width:100%;min-height:96px;font-family:var(--font-body);font-size:16px;padding:12px;border:1px solid var(--border-strong);border-radius:var(--radius);color:var(--azul-sereno);resize:vertical}
+  .asist .opc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .asist button.ir{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);padding:10px 20px;font-family:var(--font-body);font-size:15px;cursor:pointer}
+  .asist button.ir:disabled{opacity:.6;cursor:wait}
+  .asist .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .asist .chips button{background:var(--surface);border:1px solid var(--azul-pacifico);color:var(--azul-pacifico);border-radius:999px;padding:6px 12px;font-family:var(--font-body);font-size:13px;cursor:pointer;text-align:left}
+  .resp{line-height:1.55;font-size:15px}
+  .resp h3{font-size:17px;margin:18px 0 6px;color:var(--azul-pacifico)}
+  .resp h3:first-child{margin-top:0}
+  .resp h4{font-size:15px;margin:14px 0 4px}
+  .resp ul{margin:6px 0 10px;padding-left:22px}
+  .resp p{margin:6px 0}
+  .resp table{margin:8px 0}
+  .acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .acciones button{background:var(--surface);border:1px solid var(--azul-pacifico);color:var(--azul-pacifico);border-radius:var(--radius);padding:8px 14px;font-family:var(--font-body);cursor:pointer}
+  details.datos{margin-top:16px;font-size:13px}
+  details.datos pre{white-space:pre-wrap;background:var(--blanco-maceta);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;max-height:420px;overflow:auto;font-family:var(--font-body)}
+</style>
+</head>
+<body>
+<header>
+  <img src="marca/logos/ccc_logo_color.png" alt="Cámara de Comercio de Cali">
+  <div class="tit"><b id="vtit">Visor de Exportaciones de Colombia</b><span>Inteligencia de negocios · Cámara de Comercio de Cali</span></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<div class="barra" id="barra">
+  <div class="seg" id="vista"><button data-v="corrido" class="on">Año corrido</button><button data-v="completo">Año completo</button></div>
+  <label>Año<select id="anio"></select></label>
+  <span id="filtros" style="display:contents"></span>
+  <button class="limpiar" id="limpiar">Quitar filtros</button>
+</div>
+<main id="main"><div class="cargando"><div class="rueda"></div><span id="msg">Preparando el visor…</span></div></main>
+
+<script src="motor.js"></script>
+<script>const FLUJO = "exportaciones", IMP = false;</script>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (n, d=0) => n == null ? '—' : Number(n).toLocaleString('es-CO', {minimumFractionDigits:d, maximumFractionDigits:d});
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const COLORES = ['var(--azul-sereno)','var(--azul-pacifico)','var(--violeta-guayacan)','var(--azul-farallones)','var(--verde-feijo)','var(--chontaduro)','var(--magenta-arrebol)','var(--verde-viche)','var(--text-muted)','var(--border-strong)'];
+const PAGINAS = ['Presentación','Departamentos','Aduanas','Socios comerciales','Segmentos','Productos','Empresas','Indicadores'];
+const ASIST = 'Asistente IA';
+const FILTROS = [['departamento','Departamento'],['pais','País destino'],['aduana','Aduana'],['clas','Tipo de producto'],['grupo_pais','Grupo de países'],['cuode','CUODE'],['intensidad','Intensidad tecnológica'],['mincit','MINCIT'],['cluster','Clúster'],['capitulo','Capítulo'],['partida4','Producto (4 dígitos)']];
+const est = {pagina: 'Presentación', vista: 'corrido', anio: '', filtros: {}};
+let D = null;
+
+function varPct(a, b){ if(b == null || !b) return ''; const p = (a-b)/b*100; return `<span class="${p>=0?'sube':'baja'}">${p>=0?'▲':'▼'} ${fmt(Math.abs(p),1)} %</span>`; }
+function varAbs(a, b){ if(b == null) return '—'; const d = a-b; return `<span class="${d>=0?'sube':'baja'}">${d>=0?'+':'−'}${fmt(Math.abs(d),0)}</span>`; }
+
+function tabs(){
+  $('#tabs').innerHTML = PAGINAS.map(p => `<button class="${p===est.pagina?'on':''}">${p}</button>`).join('');
+  [...$('#tabs').children].forEach(b => b.onclick = () => { est.pagina = b.textContent; tabs(); pintar(); });
+}
+
+let V = null;
+async function cargar(){
+  if(!V){
+    if(!('DecompressionStream' in window)){ $('#main').innerHTML = '<div class="aviso">Este navegador es muy antiguo para el visor. Ábrelo en una versión reciente de Chrome, Edge, Firefox o Safari.</div>'; return; }
+    try{ V = await MotorVisor.cargarVisor('./', (h, n) => { const m = $('#msg'); if(m) m.textContent = `Cargando las cifras… ${h} de ${n} años`; }); }
+    catch(e){ $('#main').innerHTML = '<div class="aviso">No pude cargar las cifras. Revisa tu conexión y vuelve a cargar la página.</div>'; return; }
+  }
+  const r = V.consultar(est.vista, est.anio, est.filtros);
+  if(r.vacio){ $('#main').innerHTML = `<div class="aviso">${r.mensaje} Por ahora usa «Año corrido».</div>`; return; }
+  D = r; barra(); pintar();
+}
+
+function barra(){
+  const inf = D.info;
+  $('#anio').innerHTML = D.anios.slice().reverse().map(a => `<option ${a==D.anio?'selected':''}>${a}</option>`).join('');
+  $('#filtros').innerHTML = FILTROS.map(([k, t]) => `<label>${t}<select data-f="${k}"><option>Todos</option>${inf.opciones[k].map(o => `<option ${est.filtros[k]===o?'selected':''}>${o}</option>`).join('')}</select></label>`).join('');
+  document.querySelectorAll('[data-f]').forEach(s => s.onchange = () => { if(s.value === 'Todos') delete est.filtros[s.dataset.f]; else est.filtros[s.dataset.f] = s.value; cargar(); });
+}
+
+function periodo(){
+  const c = D.corte;
+  return D.vista === 'corrido' ? `enero–${MESES[c-1]} de ${D.anio}, comparado con enero–${MESES[c-1]} de ${D.anterior}` : `año completo ${D.anio}, comparado con ${D.anterior}`;
+}
+
+// ---------- piezas ----------
+function kpi(t, v, ant, unidad){ return `<div class="card kpi"><small>${t}</small><b>${fmt(v,0)}</b><small>${unidad} · ${D.anterior}: ${fmt(ant,0)} ${varPct(v, ant)}</small></div>`; }
+
+function columnas(t, idx, unidad){
+  const s = D.serie, mx = Math.max(...s.map(x => x[idx]), 1);
+  return `<div class="card"><h3>${t}</h3><div class="cols">${s.map((x, i) => {
+    const prev = i ? s[i-1][idx] : null;
+    return `<div class="col ${x[0]==D.anio?'sel':''}"><span class="v">${fmt(x[idx],0)}</span><div class="b" style="height:${x[idx]/mx*100}%"></div><span class="a">${x[0]}</span><span class="p">${varPct(x[idx], prev)}</span></div>`;
+  }).join('')}</div><p class="nota">${unidad}${s.length < 2 ? ' · agrega años anteriores en mis-datos/&lt;año&gt;/ para ver la comparación' : ''}</p></div>`;
+}
+
+function barras(t, dim, n=15){
+  const f = D.tablas[dim].filas.slice(0, n), mx = Math.max(...f.map(x => x[1]), 1);
+  return `<div class="card"><h3>${t}</h3><div class="hb">${f.map(x => `<span class="n" title="${x[0]}">${x[0]}</span><span class="t"><i style="width:${x[1]/mx*100}%"></i></span><span class="x">${fmt(x[1],0)} ${varPct(x[1], D.kpi.usd_ant==null?null:x[2])}</span>`).join('')}</div><p class="nota">Miles de USD</p></div>`;
+}
+
+function acuerdos(t){
+  // Un país puede estar en dos acuerdos (Perú: Alianza del Pacífico y Comunidad Andina), así que no se apilan.
+  const f = D.tablas.grupo_pais.filas, tot = D.kpi.usd || 1, mx = Math.max(...f.map(x => x[1]), 1);
+  return `<div class="card"><h3>${t}</h3><div class="hb">${f.map(x => `<span class="n" title="${x[0]}">${x[0]}</span><span class="t"><i style="width:${x[1]/mx*100}%"></i></span><span class="x">${fmt(x[1]/1000,1)} M · ${fmt(x[1]/tot*100,1)} %</span>`).join('')}</div><p class="nota">Millones de USD y % del total. Un país puede estar en más de un acuerdo (como en el DANE), por eso los grupos no suman 100 %.</p></div>`;
+}
+
+function participacion(t, dim){
+  const f = D.tablas[dim].filas, tot = f.reduce((a, x) => a + x[1], 0) || 1;
+  const top = f.slice(0, 9); const resto = f.slice(9).reduce((a, x) => a + x[1], 0);
+  if(resto > 0) top.push(['Otros', resto, 0, 0]);
+  return `<div class="card"><h3>${t}</h3><div class="pila">${top.map((x, i) => `<span title="${x[0]}" style="width:${x[1]/tot*100}%;background:${COLORES[i%COLORES.length]}"></span>`).join('')}</div>
+    <div class="ley">${top.map((x, i) => `<div><i style="background:${COLORES[i%COLORES.length]}"></i><span>${x[0]}</span><b>${fmt(x[1]/tot*100,1)} %</b><span class="nota">${fmt(x[1]/1000,1)} M USD</span></div>`).join('')}</div></div>`;
+}
+
+function tabla(t, dim, conTon=true){
+  const f = D.tablas[dim].filas, hayAnt = D.kpi.usd_ant != null;
+  return `<div class="card"><h3>${t}</h3><div class="tabla"><table><tr><th></th><th class="n">USD miles ${D.anio}</th>${hayAnt?`<th class="n">USD miles ${D.anterior}</th><th class="n">Variación</th><th class="n">Var. %</th>`:''}${conTon?'<th class="n">Toneladas</th>':''}</tr>
+    ${f.map(x => `<tr><td>${x[0]}</td><td class="n">${fmt(x[1],0)}</td>${hayAnt?`<td class="n">${fmt(x[2],0)}</td><td class="n">${varAbs(x[1],x[2])}</td><td class="n">${varPct(x[1],x[2])}</td>`:''}${conTon?`<td class="n">${fmt(x[3],0)}</td>`:''}</tr>`).join('')}</table></div>
+    <p class="nota">${D.tablas[dim].total > f.length ? `Se muestran ${f.length} de ${fmt(D.tablas[dim].total)}.` : ''}</p></div>`;
+}
+
+// ---------- páginas ----------
+function pintar(){
+  $('#barra').style.display = est.pagina === ASIST ? 'none' : '';
+  if(est.pagina === ASIST){ pintarAsistente(); return; }
+  if(!D) return;
+  const k = D.kpi, aviso = D.kpi.usd_ant == null ? `<div class="aviso">No hay cifras de ${D.anterior} para comparar.</div>` : '';
+  const cab = `<h2>${est.pagina}</h2><p class="periodo">${IMP ? 'Importaciones (CIF)' : 'Exportaciones'} de Colombia · ${periodo()}${Object.keys(est.filtros).length ? ' · filtros: ' + Object.values(est.filtros).join(', ') : ''}</p>${aviso}`;
+  let h = '';
+  switch(est.pagina){
+    case 'Presentación':
+      h = `<div class="kpis">${kpi('Exportaciones (USD miles)', k.usd, k.usd_ant, 'USD miles')}${kpi('Exportaciones (toneladas)', k.ton, k.ton_ant, 'toneladas')}${kpi('Empresas exportadoras', k.empresas, k.empresas_ant, 'empresas')}</div>
+        <div class="grid">${columnas('Valor exportaciones (USD miles)', 1, 'USD miles')}${columnas('Exportaciones (miles de toneladas)', 2, 'Miles de toneladas')}</div>`; break;
+    case 'Departamentos':
+      h = `<div class="grid">${barras('Valor exportaciones por departamento', 'departamento', 20)}${participacion('Distribución según tipo de producto', 'clas')}</div><div style="margin-top:18px">${tabla('Departamentos', 'departamento')}</div>`; break;
+    case 'Aduanas':
+      h = `<div class="grid">${barras('Valor exportaciones por aduana', 'aduana', 20)}${columnas('Valor exportaciones (USD miles)', 1, 'USD miles')}</div><div class="grid" style="margin-top:18px">${tabla('Partidas (4 dígitos)', 'partida4', false)}${tabla('Países destino', 'pais')}</div>`; break;
+    case 'Socios comerciales':
+      h = `<div class="grid">${barras('Principales países destino', 'pais', 20)}${acuerdos('Grupos de países (acuerdos)')}</div><div class="grid" style="margin-top:18px">${tabla('Países destino', 'pais')}${tabla('Departamentos de origen', 'departamento')}</div>`; break;
+    case 'Segmentos':
+      h = `<div class="grid">${participacion('Peso según CUODE', 'cuode')}${participacion('Peso según intensidad tecnológica', 'intensidad')}${participacion('Peso según MINCIT', 'mincit')}${participacion('Clústeres', 'cluster')}</div><div class="grid" style="margin-top:18px">${barras('Países destino', 'pais', 15)}${tabla('Partidas (4 dígitos)', 'partida4', false)}</div>`; break;
+    case 'Productos':
+      h = `<div class="grid">${barras('Principales productos a 4 dígitos', 'partida4', 20)}${tabla('Capítulos', 'capitulo')}</div><div class="grid" style="margin-top:18px">${tabla('Productos a 4 dígitos', 'partida4')}${tabla('Productos (descripción de la partida)', 'partida')}</div><div class="grid" style="margin-top:18px">${barras('Departamentos de origen', 'departamento', 15)}${tabla('Países destino', 'pais')}</div>`; break;
+    case 'Empresas':
+      h = `<div class="grid">${barras('20 principales empresas exportadoras', 'empresa', 20)}${barras('Departamentos de origen', 'departamento', 15)}</div><div class="grid" style="margin-top:18px">${tabla('Productos', 'partida')}${tabla('Países destino', 'pais')}</div>`; break;
+    case 'Indicadores':
+      const hayAnt = D.kpi.usd_ant != null;
+      h = `<div class="card"><h3>Indicadores por departamento</h3><div class="tabla" style="max-height:none"><table><tr><th>Departamento</th><th class="n">Empresas ${D.anio}</th>${hayAnt?`<th class="n">${D.anterior}</th>`:''}<th class="n">Países destino ${D.anio}</th>${hayAnt?`<th class="n">${D.anterior}</th>`:''}<th class="n">Partidas ${D.anio}</th>${hayAnt?`<th class="n">${D.anterior}</th>`:''}</tr>
+        ${D.indicadores.map(r => `<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td>${hayAnt?`<td class="n">${fmt(r[2])}</td>`:''}<td class="n">${fmt(r[3])}</td>${hayAnt?`<td class="n">${fmt(r[4])}</td>`:''}<td class="n">${fmt(r[5])}</td>${hayAnt?`<td class="n">${fmt(r[6])}</td>`:''}</tr>`).join('')}</table></div>
+        <p class="nota">Los indicadores per cápita y por cada 100 mil habitantes necesitan la población por departamento: queda pendiente (salvedad).</p></div>`; break;
+  }
+  $('#main').innerHTML = cab + h;
+}
+
+$('#vista').onclick = e => { const v = e.target.dataset.v; if(!v) return; est.vista = v; est.anio = ''; [...$('#vista').children].forEach(b => b.classList.toggle('on', b.dataset.v === v)); cargar(); };
+$('#anio').onchange = () => { est.anio = $('#anio').value; cargar(); };
+$('#limpiar').onclick = () => { est.filtros = {}; cargar(); };
+if(IMP){
+  $('#vtit').textContent = 'Visor de Importaciones de Colombia'; document.title = 'Visor de Importaciones · Cámara de Comercio de Cali';
+  const R = [['Exportaciones','Importaciones'],['exportaciones','importaciones'],['exportadoras','importadoras'],['Países destino','Países de origen'],['países destino','países de origen'],['País destino','País de origen'],['Departamentos de origen','Departamentos de destino'],['Valor exportado','Valor importado']];
+  const tr = t => R.reduce((a, [x, y]) => a.split(x).join(y), t);
+  const pintar0 = pintar; pintar = () => { pintar0(); if(est.pagina !== ASIST) $('#main').innerHTML = tr($('#main').innerHTML); };
+  const barra0 = barra; barra = () => { barra0(); document.querySelectorAll('#filtros label').forEach(l => l.firstChild.textContent = tr(l.firstChild.textContent)); };
+}
+// ---------- Asistente IA (coyuntura, comercio internacional y medios) ----------
+est.asist = {pregunta: '', formato: 'completa', r: null, cargando: false};
+const EJEMPLOS = [
+  '¿Cómo van las exportaciones de café a Estados Unidos y qué riesgos trae la política arancelaria?',
+  '¿Qué productos está exportando el Valle del Cauca y a qué países, frente al año pasado?',
+  'Un periodista pregunta por la caída de las exportaciones a Ecuador. ¿Qué le respondemos?',
+  '¿Cómo vienen las importaciones de automóviles desde China?',
+  'Ayuda de memoria para una reunión con la embajada de la Unión Europea sobre comercio con Colombia y el Valle',
+];
+const FORMATOS = [['completa','Respuesta completa'],['periodista','Respuesta a periodista'],['mensajes','Mensajes clave'],['redes','Post para redes'],['memoria','Ayuda de memoria']];
+
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function md(t){   // markdown sencillo → HTML (títulos, viñetas, tablas, negritas)
+  const L = esc(t).split('\n'); let h = '', lista = false, tabla = [];
+  const inl = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(.+?)\*/g, '$1<i>$2</i>');
+  const cerrarTabla = () => { if(!tabla.length) return; const f = tabla.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map(r => r.replace(/^\s*\||\|\s*$/g,'').split('|').map(c => inl(c.trim())));
+    h += '<div class="tabla" style="max-height:none"><table><tr>' + f[0].map(c => `<th>${c}</th>`).join('') + '</tr>' + f.slice(1).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table></div>'; tabla = []; };
+  for(const l of L){
+    if(/^\s*\|.*\|\s*$/.test(l)){ if(lista){ h += '</ul>'; lista = false; } tabla.push(l); continue; } else cerrarTabla();
+    const m = l.match(/^(#{1,4})\s+(.*)/);
+    if(m){ if(lista){ h += '</ul>'; lista = false; } h += (m[1].length <= 2 ? '<h3>' : '<h4>') + inl(m[2]) + (m[1].length <= 2 ? '</h3>' : '</h4>'); continue; }
+    const v = l.match(/^\s*[-•*]\s+(.*)/);
+    if(v){ if(!lista){ h += '<ul>'; lista = true; } h += '<li>' + inl(v[1]) + '</li>'; continue; }
+    if(lista){ h += '</ul>'; lista = false; }
+    if(l.trim()) h += '<p>' + inl(l) + '</p>';
+  }
+  cerrarTabla(); if(lista) h += '</ul>'; return h;
+}
+
+function pintarAsistente(){
+  const a = est.asist, r = a.r;
+  $('#main').innerHTML = `<h2>Asistente de comercio exterior</h2>
+    <p class="periodo">Experto en coyuntura económica, comercio internacional y medios. Responde con las cifras reales de este visor (DIAN-DANE) y te deja el texto listo para usar.</p>
+    <div class="asist">
+      <div class="card">
+        <h3>¿Sobre qué tema necesitas una respuesta?</h3>
+        <textarea id="a-preg" placeholder="Ej.: ¿Cómo están las exportaciones del Valle del Cauca a Estados Unidos y qué puede pasar con los aranceles?">${esc(a.pregunta)}</textarea>
+        <div class="opc"><label class="nota">Formato <select id="a-fmt">${FORMATOS.map(([k, t]) => `<option value="${k}" ${k === a.formato ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <button class="ir" id="a-ir" ${a.cargando ? 'disabled' : ''}>${a.cargando ? 'Preparando…' : 'Construir respuesta'}</button></div>
+        <div class="chips">${EJEMPLOS.map(e => `<button data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+      </div>
+      <div id="a-res">${a.cargando ? '<div class="card cargando"><div class="rueda"></div><span>Buscando las cifras en el visor y redactando… (puede tomar hasta un minuto)</span></div>' : (r ? resAsistente(r) : '')}</div>
+      <p class="nota">Las cifras salen del visor; el contexto de coyuntura que no está en los datos viene marcado «por verificar». Revisa el texto antes de publicarlo.</p>
+    </div>`;
+  $('#a-preg').oninput = e => a.pregunta = e.target.value;
+  $('#a-fmt').onchange = e => a.formato = e.target.value;
+  $('#a-ir').onclick = preguntar;
+  document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { a.pregunta = b.dataset.e; $('#a-preg').value = a.pregunta; });
+  if(r){ const c = $('#a-copiar'); if(c) c.onclick = () => { navigator.clipboard.writeText(r.respuesta).then(() => { c.textContent = 'Copiado ✓'; setTimeout(() => c.textContent = 'Copiar texto', 1800); }); }; }
+}
+
+function resAsistente(r){
+  if(!r.ok) return `<div class="aviso">${esc(r.mensaje || 'No pude armar la respuesta.')}</div>`;
+  return `${r.aviso ? `<div class="aviso">${esc(r.aviso)}</div>` : ''}<div class="card"><div class="resp">${md(r.respuesta)}</div>
+    <div class="acciones"><button id="a-copiar">Copiar texto</button></div>
+    <details class="datos"><summary>Ver las cifras del visor que usó el asistente</summary><pre>${esc(r.datos)}</pre></details>
+    <p class="nota">${r.con_ia ? 'Redactado con la IA de la Cámara' : 'Cifras sin redactar'} · ${fmt(r.segundos, 1)} s</p></div>`;
+}
+
+async function preguntar(){
+  const a = est.asist;
+  a.pregunta = $('#a-preg').value.trim();
+  if(a.pregunta.length < 8){ alert('Escribe tu pregunta con un poco más de detalle.'); return; }
+  a.cargando = true; a.r = null; pintarAsistente();
+  try{
+    for(let i = 0; i < 60; i++){
+      const r = await (await fetch('/api/asistente', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pregunta: a.pregunta, formato: a.formato})})).json();
+      if(r.listo === false){ await new Promise(ok => setTimeout(ok, 5000)); continue; }
+      a.r = r; break;
+    }
+  }catch(e){ a.r = {ok: false, mensaje: 'No pude conectarme con el visor.'}; }
+  a.cargando = false;
+  if(est.pagina === ASIST) pintarAsistente();
+}
+
+tabs(); cargar();
+</script>
+<footer style="max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--text-muted);font-size:13px">Fuente: DIAN – DANE, bases estadísticas de exportaciones (cifras provisionales). Cálculos: Inteligencia de Negocios, Cámara de Comercio de Cali. Datos hasta octubre de 2026 · actualizado el 2026-12-22.</footer>
+</body>
+</html>
